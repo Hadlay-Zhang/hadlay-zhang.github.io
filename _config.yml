@@ -22,7 +22,7 @@ repository               : "Hadlay-Zhang/hadlay-zhang.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "photo.jpg"
   name             : "Zhilin (Hadlay) Zhang"
   pronouns         : # example: "he/him"  
   bio              : "CS Ph.D. Student @ PSU"

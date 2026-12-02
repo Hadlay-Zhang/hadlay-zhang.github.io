@@ -72,8 +72,9 @@
 
 /* Narrow screens: a compact row of avatar, name and the Follow button */
 .author {
+  --author-media-width: 192px;
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
   column-gap: 1rem;
   align-items: center;
 
@@ -92,7 +93,7 @@
   img {
     display: block;
     width: 100%;
-    max-width: 168px;
+    max-width: var(--author-media-width);
     border-radius: 50%;
 
     @include breakpoint($large) {
@@ -295,12 +296,12 @@
   /* the counter is decoration, so it only appears in the wide sidebar */
   display: none;
 
-  /* the map is a third-party embed, so keep it inside the sidebar column */
-  max-width: 100%;
+  width: var(--author-media-width);
   overflow: hidden;
   border-radius: $border-radius;
 
   @include breakpoint($large) {
     display: block;
+    max-width: 100%;
   }
 }
