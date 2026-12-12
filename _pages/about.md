@@ -8,13 +8,14 @@ redirect_from:
   - /publications/
 ---
 
-Hi! I'm a first-year CS Ph.D. student at [Pennsylvania State University](https://www.psu.edu/), advised by Prof. [Lu Cheng](https://lcheng.org). I received my M.S. degree in Computer Science from [New York University](https://engineering.nyu.edu), and B.Eng. degree in Computer Science from [Tongji University](https://en.tongji.edu.cn/p/#/). Previously, I was a Research Intern at [Stony Brook University](https://www.stonybrook.edu), advised by Prof. [Chenyu You](https://chenyuyou.me/index.html).
+I'm a first-year CS Ph.D. student at [Pennsylvania State University](https://www.psu.edu/), advised by Prof. [Lu Cheng](https://lcheng.org). I earned my M.S. at [New York University](https://engineering.nyu.edu) and my B.Eng. at [Tongji University](https://en.tongji.edu.cn/p/#/), both in Computer Science. Previously, I was a Research Intern at [Stony Brook University](https://www.stonybrook.edu), advised by Prof. [Chenyu You](https://chenyuyou.me/index.html).
 
 Research Interests
 ======
-My research focuses on two directions:
-- **World Models** that learn how the world evolves to reliably predict plausible future.
-- **Multi-Agent Systems**, especially collaborative multi-agent systems that can decompose, plan on and solve multimodal real-world tasks.
+I study how agents build models of the world from experience and how they collaborate to solve complex tasks.
+
+- **World Models** — How can an agent use a learned model of its environment to improve its behavior through imagined experience?
+- **Multi-Agent Systems** — How can a team of agents break down real-world multimodal tasks, plan together, and coordinate their actions?
 
 Latest News
 ======
