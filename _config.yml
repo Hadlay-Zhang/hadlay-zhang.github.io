@@ -23,6 +23,7 @@ repository               : "Hadlay-Zhang/hadlay-zhang.github.io"
 author:
   # Biographic information
   avatar           : "photo.jpg"
+  avatar_back      : "profile.png"
   name             : "Zhilin (Hadlay) Zhang"
   pronouns         : # example: "he/him"  
   bio              : "CS Ph.D. Student @ PSU"

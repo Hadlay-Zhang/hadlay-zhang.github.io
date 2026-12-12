@@ -84,22 +84,112 @@
 }
 
 .author__avatar {
+  --portrait-turn: 600ms cubic-bezier(0.42, 0.02, 0.25, 1);
+  position: relative;
+  width: 100%;
+  max-width: var(--author-media-width);
+  border-radius: 50%;
+  perspective: 850px;
+
   @include breakpoint($large) {
-    display: block;
-    width: auto;
-    height: auto;
+    padding: 5px;
+    border: 1px solid var(--global-border-color);
   }
+}
+
+/* Only the two photos turn. The rim and its hit area stay in place. */
+.author__photos {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform var(--portrait-turn);
 
   img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
-    max-width: var(--author-media-width);
+    aspect-ratio: 1;
+    object-fit: cover;
     border-radius: 50%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    /* Swap stacking order edge-on, even when WebKit paints both faces. */
+    transition: z-index var(--portrait-turn), visibility var(--portrait-turn), filter var(--portrait-turn);
+
+    &[aria-hidden="true"] {
+      z-index: 0;
+      visibility: hidden;
+      filter: brightness(0.7);
+    }
+  }
+
+  .author__photo-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+}
+
+.author__flip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-accent-color);
+    outline-offset: -2px;
+  }
+
+  i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--global-border-color);
+    background: var(--global-bg-color);
+    color: var(--global-text-color-light);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    font-size: 10px;
+    transition: transform var(--portrait-turn), color 180ms;
 
     @include breakpoint($large) {
-      padding: 5px;
-      border: 1px solid var(--global-border-color);
+      right: 7%;
+      bottom: 7%;
+      width: 30px;
+      height: 30px;
+      font-size: 13px;
     }
+  }
+
+  &:hover i, &:focus-visible i {
+    color: var(--global-accent-color);
+  }
+
+  &[aria-pressed="true"] {
+    i { transform: rotate(180deg); }
+
+    + .author__photos {
+      transform: rotateY(180deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .author__photos, .author__photos img, .author__flip i {
+    transition: none;
   }
 }
 

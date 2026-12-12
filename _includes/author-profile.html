@@ -6,12 +6,28 @@
 
 <div class="author" itemscope itemtype="http://schema.org/Person">
 
+  {% assign avatar = author.avatar %}
+  {% unless avatar contains "://" %}
+    {% assign avatar = avatar | prepend: "/images/" | prepend: base_path %}
+  {% endunless %}
+  {% assign avatar_back = author.avatar_back | default: false %}
+
   <div class="author__avatar">
-    {% if author.avatar contains "://" %}
-    	<img src="{{ author.avatar }}" alt="{{ author.name }}"  fetchpriority="high" />
-    {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}"  fetchpriority="high" />
+    {% if avatar_back %}
+      <script defer src="{{ base_path }}/assets/js/portrait.js"></script>
+      <button class="author__flip" type="button" aria-label="Show headshot of {{ author.name | escape }}" aria-pressed="false" hidden>
+        <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+      </button>
     {% endif %}
+    <span class="author__photos">
+      <img src="{{ avatar | escape }}" alt="{{ author.name | escape }}" fetchpriority="high">
+      {% if avatar_back %}
+        {% unless avatar_back contains "://" %}
+          {% assign avatar_back = avatar_back | prepend: "/images/" | prepend: base_path %}
+        {% endunless %}
+        <img class="author__photo-back" src="{{ avatar_back | escape }}" alt="Headshot of {{ author.name | escape }}" aria-hidden="true">
+      {% endif %}
+    </span>
   </div>
 
   <div class="author__content">
